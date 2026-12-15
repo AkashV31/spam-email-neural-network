@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+/* -----------------------------------------------------------------------
+   Design tokens — "SpamGuard NN" visual identity
+   Deep navy security-dashboard base, indigo/cyan accents, restrained
+   glassmorphism used only on the hero verdict card and top bar.
+----------------------------------------------------------------------- */
+@theme {
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-bg: #0a0f1e;
+  --color-bg-elevated: #0f1729;
+  --color-surface: #131c31;
+  --color-surface-hover: #17213a;
+  --color-border: #22304a;
+  --color-border-soft: #1a2438;
+
+  --color-indigo: #6366f1;
+  --color-indigo-soft: #818cf8;
+  --color-cyan: #22d3ee;
+  --color-spam: #f87171;
+  --color-spam-soft: #fca5a5;
+  --color-ham: #34d399;
+  --color-ham-soft: #6ee7b7;
+  --color-amber: #fbbf24;
+
+  --color-text: #e7ebf7;
+  --color-text-muted: #8b96ae;
+  --color-text-faint: #5b6684;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.10), transparent 42%),
+    radial-gradient(circle at 88% 92%, rgba(34, 211, 238, 0.07), transparent 45%);
+  background-attachment: fixed;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+code, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Thin custom scrollbar to match the dark theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-indigo);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus ring across the app */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-indigo-soft);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Glass panel utility — used sparingly (result card, topbar) */
+.glass {
+  background: linear-gradient(180deg, rgba(19, 28, 49, 0.85), rgba(15, 23, 41, 0.85));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+/* Subtle grid backdrop for hero sections */
+.grid-backdrop {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4); }
+  100% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+}
+.pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out both;
+}
